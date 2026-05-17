@@ -94,21 +94,23 @@ watch(() => props.flashPts, (pts) => {
 
 .score-flash {
   position: absolute;
-  top: 40%;
+  top: 42%;
   left: 50%;
   transform: translate(-50%, -50%);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 700;
   color: var(--color-score);
-  text-shadow: 0 2px 12px rgba(0,0,0,.6);
+  text-shadow: 0 0 24px rgba(93,214,122,.6), 0 2px 12px rgba(0,0,0,.6);
   pointer-events: none;
-  animation: scoreUp 1.1s cubic-bezier(.22,1,.36,1) forwards;
+  animation: scoreUp 1.0s cubic-bezier(.22,1,.36,1) forwards;
   white-space: nowrap;
 }
 @keyframes scoreUp {
-  0%   { opacity: 1; transform: translate(-50%, -50%); }
-  80%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, -200%); }
+  0%   { opacity: 0; transform: translate(-50%, -30%) scale(0.6); }
+  15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  35%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  80%  { opacity: 1; transform: translate(-50%, -50%); }
+  100% { opacity: 0; transform: translate(-50%, -180%) scale(0.85); }
 }
 </style>

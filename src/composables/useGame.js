@@ -111,7 +111,7 @@ export function useGame() {
   function newGame() {
     const deck = shuffle(buildDeck())
     state.deck         = deck.slice(HAND_SIZE)
-    state.hand         = deck.slice(0, HAND_SIZE)
+    state.hand         = deck.slice(0, HAND_SIZE).map((c, i) => ({ ...c, dealOrder: i }))
     state.selected     = []
     state.score        = 0
     state.handsLeft    = MAX_HANDS
@@ -135,7 +135,8 @@ export function useGame() {
     const removed = new Set(removedIds)
     state.hand = state.hand.filter(c => !removed.has(c.id))
     const needed = HAND_SIZE - state.hand.length
-    state.hand  = [...state.hand, ...state.deck.slice(0, needed)]
+    const newCards = state.deck.slice(0, needed).map((c, i) => ({ ...c, dealOrder: i }))
+    state.hand  = [...state.hand, ...newCards]
     state.deck  = state.deck.slice(needed)
   }
 
